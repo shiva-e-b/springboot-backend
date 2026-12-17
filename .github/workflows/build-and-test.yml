@@ -5,7 +5,7 @@ on:
       - main
 
 env:
-  DOCKER_IMAGE_NAME: simplybyte/simplybyte-backend:gta
+  DOCKER_IMAGE_NAME: tomc032/test-springboot-backend:gta
 
 
 jobs:
@@ -32,23 +32,4 @@ jobs:
           password: ${{secrets.DOCKER_PASSWORD}}
       - name: docker image push
         run: docker push $DOCKER_IMAGE_NAME
-  deploy-panna-porom-guys:
-    env:
-      DOCKER_CONTAINER_NAME: simplybyte-backend
-    needs: build-and-test-job
-    runs-on: ubuntu-latest
-    steps:
-      - name: server ssh
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{vars.HOST_IP}}
-          username: ec2-user
-          key: ${{secrets.AWS_EC2_KEY}}
-          port: 22
-          script: |
-                docker rmi ${{env.DOCKER_IMAGE_NAME}}
-                docker pull ${{env.DOCKER_IMAGE_NAME}}
-                docker stop ${{env.DOCKER_CONTAINER_NAME}}
-                docker rm ${{env.DOCKER_CONTAINER_NAME}}
-                docker run -d -p 80:8090 --name ${{env.DOCKER_CONTAINER_NAME}} ${{env.DOCKER_IMAGE_NAME}}
 
