@@ -47,7 +47,7 @@ jobs:
         uses: appleboy/ssh-action@v1
         with:
           host: ${{vars.HOST_IP}}
-          username: ec2-user
+          username: ubuntu
           key: ${{secrets.AWS_EC2_KEY}}
           port: 22
           script: |
